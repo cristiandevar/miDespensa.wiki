@@ -58,7 +58,32 @@ En mi caso configurare el archivo .env para poder usar MySQL
 
 ***
 ## TailWind:
+1. Instalar TailWind en Laravel:  
+`npm install -D tailwindcss postcss autoprefixer`  
+`npx tailwindcss init -p`  
+2. Editamos el archivo tailwind.config.js:  
+`content: [
+    "./resources/**/*.blade.php",  
+    "./resources/**/*.js",  
+    "./resources/**/*.vue",  
+  ],
+`  
+3. Editar el archivo /resources/css/app.css:  
+`@tailwind base;`  
+`@tailwind components;`  
+`@tailwind utilities;`  
+4. Luego se debe ejecutar:  
+`npm run dev`  
+Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.com/docs/guides/laravel) de Tailwind.
 
+## TailADmin + React
+1. Debemos descargar el archivo de TailAdmin + React desde [la pagina oficial](https://tailadmin.com/download)  
+2. Una vez descargado se debeextraer el contenido y copiar el contenido de la carpeta src a la carpeta resources/js
+3. Se debe copiar el contenido de package.json de la carpeta raiz
+4. Se debe eliminar duplicidad de dependencia, conservando las verisones mas recientes como aquellas que seran las adecuadas
+5. Ejecutar 
+`npm install `  
+`composer install`
 ***
 
 # Producción local
