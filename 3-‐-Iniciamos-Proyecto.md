@@ -1,12 +1,12 @@
-# Creamos Proyecto Laravel
+## Creamos Proyecto Laravel
 
 ***
 
-# Instalamos Tailwind
+## Instalamos Tailwind
 
 ***
 
-# Instalamos TailADmin + React
+## Instalamos TailADmin + React
 
 ***
 
