@@ -6,9 +6,17 @@ Movemos el contenido de temp (proyecto creado) hacia el repositorio clonado:
 `cp -a ./temp/* ./ && cp -a ./temp/. ./`  
 `rm -r ./temp/`
 ``  
-2. Creamos archivo .env:  
+2. Modificamos el archivo .env y el archivo .gitignore:  
 Podemos usar el contenido del archivo .env que se encuentra en el repositorio de github como guia: [env  git hub](https://github.com/laravel/laravel/blob/11.x/.env.example)  
-En mi caso configurare el archivo .env para poder usar MySQL
+En mi caso configurare el archivo .env para poder usar MySQL agregando las sgtes lineas:  
+`DB_CONNECTION=mysql`  
+`DB_HOST=127.0.0.1`  
+`DB_PORT=3306`  
+`DB_DATABASE=miDespensaDB`  
+`DB_USERNAME=username`  
+`DB_PASSWORD=password`  
+Y al archivo .gitignore agregare la linea  
+`!.gitignore`  
 3. Creamos Key de la Aplicacion ejecutando:  
 `php artisan key:generate`
 4. Ejecutamos las migraciones asi se crea la BD y las tablas necesarias:  
