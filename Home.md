@@ -7,11 +7,13 @@
 `sudo apt update`  
 `sudo apt upgrade`  
 
-## Instalar Apache
+## Instalamos Apache
 
-`sudo apt install apache2`  
+`sudo apt install apache2`
+  
+***
 
-## Instalar MySQL y configurar contraseña para user root
+## Instalamos MySQL y configuramos contraseña para user root
 
 `sudo apt install mysql-server mysql-client`  
 `sudo service mysql start`  
@@ -25,9 +27,13 @@ Luego se debera crear una BD:
 
 En ambos casos debera asegurar que se esta creando sobre la misma conexion
 
+***
+
 ## Instalamos PHP
 
 `sudo apt install php`
+
+***
 
 ## Instalamos composer
 
@@ -40,9 +46,11 @@ En ambos casos debera asegurar que se esta creando sobre la misma conexion
 4. Verificar la instalación:  
 `composer --version`
 5. Si ya se tiene una version anterior instalada, se puede actualizar a la version mas reciente disponible mediante:  
-`composer self-update`  
+`composer self-update` 
 
-## Proyecto Laravel:  
+*** 
+
+## Iniciamos Proyecto Laravel:  
 1. Creamos el proyecto:  
 `composer create-project --prefer-dist laravel/laravel miDespensa "11.*"`  
 (En mi caso como ya tenia un repositorio con el nombre de mi app lo que hice fue crear una carpeta temp, crear ahi el proyecto y luego copiar los archivos que se encontraban en la carpeta temporal.)  
@@ -57,15 +65,16 @@ En mi caso configurare el archivo .env para poder usar MySQL
 `php artisan serve`
 
 ***
-## TailWind:
+
+## Instalamos TailWind:
 1. Instalar TailWind en Laravel:  
 `npm install -D tailwindcss postcss autoprefixer`  
 `npx tailwindcss init -p`  
 2. Editamos el archivo tailwind.config.js:  
-`content: [
-    "./resources/**/*.blade.php",  
-    "./resources/**/*.js",  
-    "./resources/**/*.vue",  
+`content: [  
+    './resources/**/*.blade.php',  
+    './resources/**/*.{js,ts,jsx,tsx}',  
+    './resources/js/*.{js,ts,jsx,tsx}', 
   ],
 `  
 3. Editar el archivo /resources/css/app.css:  
@@ -76,18 +85,75 @@ En mi caso configurare el archivo .env para poder usar MySQL
 `npm run dev`  
 Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.com/docs/guides/laravel) de Tailwind.
 
-## TailADmin + React
+***
+
+## Integramos 'TailADmin + React'
 1. Debemos descargar el archivo de TailAdmin + React desde [la pagina oficial](https://tailadmin.com/download)  
-2. Una vez descargado se debeextraer el contenido y copiar el contenido de la carpeta src a la carpeta resources/js
-3. Se debe copiar el contenido de package.json de la carpeta raiz
-4. Se debe eliminar duplicidad de dependencia, conservando las verisones mas recientes como aquellas que seran las adecuadas
-5. Ejecutar 
+2. Una vez descargado se debe extraer el contenido y copiar el contenido de la carpeta src a la carpeta resources/js/tailadmin
+3. Se debe copiar el contenido de package.json de la carpeta raíz
+4. Se debe eliminar duplicidad de dependencia, conservando las versiones mas recientes
+5. Ejecutar  
+`rm -r node_modules/`  
+`rm -r vendor/`  
 `npm install `  
 `composer install`
+6. Editar el archivo tailwind.config.js en *content* agregandole la sgte linea:  
+`  'resources/js/tailadmin/src/**/*.{js,ts,jsx,tsx}'  `
+7. Editar vite.config.js para que quede de la sgte manera:  
+`import { defineConfig } from 'vite';`  
+`import laravel from 'laravel-vite-plugin';`  
+`import react from '@vitejs/plugin-react';`  
+`export default defineConfig({`  
+`    plugins: [`  
+`        laravel({`  
+`            input: [`  
+`                'resources/js/app.tsx',`  
+`                'resources/css/app.css'`  
+`            ]`  
+`        }),`  
+`        react(),`  
+`    ],`  
+`});`
+8. Copiar a la raíz los archivos tsconfig.json y tsconfig.node.json
+9. Editar el archivo tsconfig.json en el item 'include' y agregandole el item 'exclude'  
+`"include": ["./resources/js/tailadmin/lib.d.ts"],`  
+`"exclude": ["node_modules"],`
+10. Crear el archivo ./resources/views/dashboard.blade.php con el siguiente contenido:
+`<!DOCTYPE html>`  
+`<html lang="en">`  
+`<head>`  
+`    <meta charset="UTF-8">`  
+`    <meta name="viewport" content="width=device-width, initial-scale=1.0">`  
+`    @vite('resources/js/app.tsx')`  
+`    <title>Dashboard</title>`  
+`</head>`  
+`<body>`  
+`    <div id="root"></div>`  
+`</body>`  
+`</html>`  
+
+11. Crear el archivo ./resources/js/app.tsx, con el sgte contenido:
+`import React from 'react';`  
+`import ReactDOM from 'react-dom/client';`  
+`import { BrowserRouter as Router } from 'react-router-dom';`  
+`import App from './tailadmin/App';`  
+`import './tailadmin/css/style.css';`  
+`import './tailadmin/css/satoshi.css';`  
+`import 'jsvectormap/dist/jsvectormap.css';`  
+`import 'flatpickr/dist/flatpickr.min.css';`  
+  
+`ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(`  
+`  <React.StrictMode>`  
+`    <Router>`  
+`      <App />`  
+`    </Router>`  
+`  </React.StrictMode>,`  
+`);`
+
 ***
 
 # Producción local
-## Iniciar Apache
+## Iniciar Apache  
 `sudo service apache2 start`
 
 ## Verificamos que el servidor se ha levantado
@@ -96,3 +162,8 @@ Escribimos en el navegador la url: http://localhost y deberiamos recibir respues
 ## Habilitamos modulos para poder servir correctamente
 `sudo a2enmod rewrite`  
 `sudo systemctl restart apache2`  
+
+# Desarrollo | Flujo de Trabajo
+Desarrollo Activo: Ejecuta ambos php artisan serve y npm run dev.
+Frontend Enfocado: Puedes usar solo npm run dev si no necesitas el backend de Laravel.
+Producción: Solo necesitas php artisan serve o el servidor que uses en producción. Los activos serán precompilados con npm run build
