@@ -118,7 +118,7 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 9. Editar el archivo tsconfig.json en el item 'include' y agregandole el item 'exclude'  
 `"include": ["./resources/js/tailadmin/lib.d.ts"],`  
 `"exclude": ["node_modules"],`
-10. Crear el archivo ./resources/views/dashboard.blade.php con el siguiente contenido:
+10. Crear el archivo ./resources/views/dashboard.blade.php con el siguiente contenido:  
 `<!DOCTYPE html>`  
 `<html lang="en">`  
 `<head>`  
@@ -133,7 +133,7 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `</body>`  
 `</html>`  
 
-11. Crear el archivo ./resources/js/app.tsx, con el sgte contenido:
+11. Crear el archivo ./resources/js/app.tsx, con el sgte contenido:  
 `import React from 'react';`  
 `import ReactDOM from 'react-dom/client';`  
 `import { BrowserRouter as Router } from 'react-router-dom';`  
@@ -142,14 +142,13 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `import './tailadmin/css/satoshi.css';`  
 `import 'jsvectormap/dist/jsvectormap.css';`  
 `import 'flatpickr/dist/flatpickr.min.css';`  
-  
 `ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(`  
 `  <React.StrictMode>`  
 `    <Router>`  
 `      <App />`  
 `    </Router>`  
 `  </React.StrictMode>,`  
-`);`
+`);`  
 
 ***
 
