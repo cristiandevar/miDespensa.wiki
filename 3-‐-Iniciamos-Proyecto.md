@@ -1,7 +1,11 @@
 ## Creamos Proyecto Laravel  
-1. Creamos el proyecto:  
-`composer create-project --prefer-dist laravel/laravel miDespensa "11.*"`  
-(En mi caso como ya tenia un repositorio con el nombre de mi app lo que hice fue crear una carpeta temp, crear ahi el proyecto y luego copiar los archivos que se encontraban en la carpeta temporal.)  
+1. Desde la carpeta donde clonamos el repositorio, abrimos una consola bash y ejecutamos los sgtes comandos  
+Creamos el proyecto:  
+`composer create-project --prefer-dist laravel/laravel temp "11.*"`   
+Movemos el contenido de temp (proyecto creado) hacia el repositorio clonado:  
+`cp -a ./temp/* ./ && cp -a ./temp/. ./`  
+`rm -r ./temp/`
+``  
 2. Creamos archivo .env:  
 Podemos usar el contenido del archivo .env que se encuentra en el repositorio de github como guia: [env  git hub](https://github.com/laravel/laravel/blob/11.x/.env.example)  
 En mi caso configurare el archivo .env para poder usar MySQL
