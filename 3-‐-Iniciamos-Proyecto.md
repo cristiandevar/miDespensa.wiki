@@ -31,12 +31,11 @@ Y al archivo .gitignore agregare la linea
 `npm install -D tailwindcss postcss autoprefixer`  
 `npx tailwindcss init -p`  
 2. Editamos el archivo tailwind.config.js:  
-`content: [  
-    './resources/**/*.blade.php',  
-    './resources/**/*.{js,ts,jsx,tsx}',  
-    './resources/js/*.{js,ts,jsx,tsx}', 
-  ],
-`  
+`content: [`  
+`    './resources/**/*.blade.php',`  
+`    './resources/**/*.{js,ts,jsx,tsx}',`  
+`    './resources/js/*.{js,ts,jsx,tsx}',`  
+`  ],`  
 3. Editar el archivo /resources/css/app.css:  
 `@tailwind base;`  
 `@tailwind components;`  
