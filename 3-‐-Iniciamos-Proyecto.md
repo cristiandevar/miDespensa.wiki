@@ -49,7 +49,8 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 
 ## Instalamos TailADmin + React  
 1. Debemos descargar el archivo de TailAdmin + React desde [la pagina oficial](https://tailadmin.com/download)  
-2. Una vez descargado se debe extraer el contenido y copiar el contenido de la carpeta src a la carpeta resources/js/tailadmin
+2. Una vez descargado se debe extraer el contenido y copiar el contenido de la carpeta src a la carpeta resources/js/tailadmin  
+`cp -a /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/src/* .`
 3. Se debe copiar el contenido de package.json de la carpeta raíz
 4. Se debe eliminar duplicidad de dependencia, conservando las versiones mas recientes
 5. Ejecutar  
