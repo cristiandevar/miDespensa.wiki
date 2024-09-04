@@ -57,15 +57,10 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 
 3. Se debe copiar el contenido del archivo /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/package.json de la carpeta descomprimida. Una vez copiado se debe pegar en el archivo package.json del proyecto y eliminar duplicidad de dependencia en devDependencies y dependencies, conservando las versiones mas recientes
 
-4. Luego de esto, ejecutar los siguientes comandos:  
-`rm -r node_modules/`  
-`rm -r vendor/`  
-`npm install`  
-`composer install`
+4. Editar el archivo tailwind.config.js en *content* agregandole la sgte linea:  
+`'resources/js/tailadmin/src/**/*.{js,ts,jsx,tsx}'`
 
-6. Editar el archivo tailwind.config.js en *content* agregandole la sgte linea:  
-`  'resources/js/tailadmin/src/**/*.{js,ts,jsx,tsx}'  `
-7. Editar vite.config.js para que quede de la sgte manera:  
+5. Editar vite.config.js para que quede de la sgte manera:  
 `import { defineConfig } from 'vite';`  
 `import laravel from 'laravel-vite-plugin';`  
 `import react from '@vitejs/plugin-react';`  
@@ -80,14 +75,14 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `        react(),`  
 `    ],`  
 `});`
-8. Copiar a la raíz del repositorio clonado, los archivos tsconfig.json y tsconfig.node.json del archivo descomprimido, se puede ejecutar:  
+6. Copiar a la raíz del repositorio clonado, los archivos tsconfig.json y tsconfig.node.json del archivo descomprimido, se puede ejecutar:  
 `cp /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/tsconfig.json ./`  
 `cp /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/tsconfig.node.json ./`
 
-9. Editar el archivo tsconfig.json copiado, modificando el item 'include' y agregandole el item 'exclude'  
+7. Editar el archivo tsconfig.json copiado, modificando el item 'include' y agregandole el item 'exclude'  
 `"include": ["./resources/js/tailadmin/lib.d.ts"],`  
 `"exclude": ["node_modules"],`
-10. Crear el archivo ./resources/views/dashboard.blade.php con el siguiente contenido:  
+8. Crear el archivo ./resources/views/dashboard.blade.php con el siguiente contenido:  
 `<!DOCTYPE html>`  
 `<html lang="en">`  
 `<head>`  
@@ -102,7 +97,7 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `</body>`  
 `</html>`  
 
-11. Crear el archivo ./resources/js/app.tsx, con el sgte contenido:  
+9. Crear el archivo ./resources/js/app.tsx, con el sgte contenido:  
 `import React from 'react';`  
 `import ReactDOM from 'react-dom/client';`  
 `import { BrowserRouter as Router } from 'react-router-dom';`  
@@ -119,11 +114,20 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `  </React.StrictMode>,`  
 `);`  
 
+10. Se debe reemplazar en cada aparicion de la sentencia:  
+`import "jsvectormap/dist/css/jsvectormap.css"`  
+por  
+`import "jsvectormap/dist/jsvectormap.css"`
 
+11. Editar el archivo routes/web.php, reemplazar la view a renderizar por la creada anteriormente llamada 'dashboard', deberia quedar asi:  
+`Route::get('/', function () {`  
+`    return view('dashboard');`  
+`});` 
+
+12. Por ultimo Ejecutamos este comando compuesto:  
+`rm -r node_modules/ && rm -r vendor/ && rm package-lock.json && rm composer.lock && npm install && composer install && npm run build`  
+Esto elimina la carpeta node_modules y vendor, tambien los archivos package-lock.json y composer.lock. Vuelve a crearlas y al ultimo compila los archivos para comprobar si todo a resultado bien.
 
 
 ### Archivos Adjuntos
-* package.json final:
-
-* TailAdmin + React:
-[free-react-tailwind-admin-dashboard-main.zip](https://github.com/user-attachments/files/16858871/free-react-tailwind-admin-dashboard-main.zip)
+[Descargar los Archivos Finales](https://github.com/user-attachments/files/16860435/archivos-finales.zip)
