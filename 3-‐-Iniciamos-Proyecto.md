@@ -48,16 +48,21 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 ***
 
 ## Instalamos TailADmin + React  
-1. Debemos descargar el archivo de TailAdmin + React desde [la pagina oficial](https://tailadmin.com/download)  
-2. Una vez descargado se debe extraer el contenido y copiar el contenido de la carpeta src a la carpeta resources/js/tailadmin  
-`cp -a /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/src/* .`
-3. Se debe copiar el contenido de package.json de la carpeta raíz
-4. Se debe eliminar duplicidad de dependencia, conservando las versiones mas recientes
-5. Ejecutar  
+1. Debemos descargar el archivo de TailAdmin + React desde [la pagina oficial](https://tailadmin.com/download) el archivo que yo descargue fue este:   
+[free-react-tailwind-admin-dashboard-main.zip](https://github.com/user-attachments/files/16858871/free-react-tailwind-admin-dashboard-main.zip)  
+
+2. Una vez descargado se debe extraer el contenido y copiar todo el contenido de la carpeta src a una nueva carpeta llamada tailadmin ubicada en resources/js, se debe por lo tanto ejecutar:  
+`mkdir ./resources/js/tailadmin`
+`cp -a /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/src/* ./resources/js/tailadmin`
+
+3. Se debe copiar el contenido del archivo /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/package.json de la carpeta descomprimida. Una vez copiado se debe pegar en el archivo package.json del proyecto y eliminar duplicidad de dependencia en devDependencies y dependencies, conservando las versiones mas recientes
+
+4. Luego de esto, ejecutar los siguientes comandos:  
 `rm -r node_modules/`  
 `rm -r vendor/`  
-`npm install `  
+`npm install`  
 `composer install`
+
 6. Editar el archivo tailwind.config.js en *content* agregandole la sgte linea:  
 `  'resources/js/tailadmin/src/**/*.{js,ts,jsx,tsx}'  `
 7. Editar vite.config.js para que quede de la sgte manera:  
@@ -75,8 +80,11 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `        react(),`  
 `    ],`  
 `});`
-8. Copiar a la raíz los archivos tsconfig.json y tsconfig.node.json
-9. Editar el archivo tsconfig.json en el item 'include' y agregandole el item 'exclude'  
+8. Copiar a la raíz del repositorio clonado, los archivos tsconfig.json y tsconfig.node.json del archivo descomprimido, se puede ejecutar:  
+`cp /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/tsconfig.json ./`  
+`cp /ruta/al/archivo/descomprimido/free-react-tailwind-admin-dashboard-main/tsconfig.node.json ./`
+
+9. Editar el archivo tsconfig.json copiado, modificando el item 'include' y agregandole el item 'exclude'  
 `"include": ["./resources/js/tailadmin/lib.d.ts"],`  
 `"exclude": ["node_modules"],`
 10. Crear el archivo ./resources/views/dashboard.blade.php con el siguiente contenido:  
@@ -110,6 +118,9 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `    </Router>`  
 `  </React.StrictMode>,`  
 `);`  
+
+
+
 
 ### Archivos Adjuntos
 * package.json final:
