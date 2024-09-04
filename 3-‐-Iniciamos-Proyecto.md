@@ -109,3 +109,9 @@ Toda esta informacion la encontramos en [el sitio oficial](https://tailwindcss.c
 `    </Router>`  
 `  </React.StrictMode>,`  
 `);`  
+
+### Archivos Adjuntos
+* package.json final:
+
+* TailAdmin + React:
+[free-react-tailwind-admin-dashboard-main.zip](https://github.com/user-attachments/files/16858871/free-react-tailwind-admin-dashboard-main.zip)
