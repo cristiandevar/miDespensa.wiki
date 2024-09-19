@@ -1,0 +1,15 @@
+## Instalamos Laravel Breeze  
+`composer require laravel/breeze --dev`  
+`php artisan breeze:install react`  
+`npm install`  
+`npm run dev`  
+
+Todo esto instalara Laravel Breeze e instalara las dependencias para controlar el frontend con React. Se instala Inertia el cual servira como puente para conectar con laravel que manejara el backend.
+
+***
+
+## Redefinimos archivos  
+Hasta ahora, nuestra aplicación estaba centralizada (one page) en el archivo app.blade.php el cual renderizaba según la lógica del archivo App.jsx que esta dentro de tailadmin. Pero al instalar Laravel Breeze, Inertia nos proporcionara una manera de simular una aplicación centralizada (one page). Pero ésto crea una estructura diferente por lo que adaptamos algunos archivos y dejamos de lado la carpeta tailadmin, para que se pueda usar solo como una fuente de componentes desde donde podemos extraer componentes ya definidos de ser necesario.  
+Adjuntaremos los archivos que se modificaron.
+
+***
