@@ -13,3 +13,7 @@ Hasta ahora, nuestra aplicación estaba centralizada (one page) en el archivo ap
 Adjuntaremos los archivos que se modificaron.
 
 ***
+
+## Nuevos archivos
+Al instalar Laravel Breeze se crean componentes y reemplazamos algunos de ellos, dado que TailAdmin justamente será nuestra guía para definir nuestro frontend. Éstos también se adjuntaran. 
+
