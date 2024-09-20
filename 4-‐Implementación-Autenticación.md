@@ -22,4 +22,7 @@ Al instalar Laravel Breeze se crean componentes y reemplazamos algunos de ellos,
 
 [archivos_agregados.zip](https://github.com/user-attachments/files/17068680/archivos_agregados.zip)
 
+***
+## A desarrollar
+Una vez se hayan reemplazado los archivos modificados y se hayan agregado los nuevos archivos, ya tendriamos nuestro proyecto Laravel 11.1.4 con Laravel Breeze React listo para comenzar a desarrollar.
 
