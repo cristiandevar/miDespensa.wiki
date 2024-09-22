@@ -48,3 +48,8 @@ En ambos casos debera asegurar que se esta creando sobre la misma conexion
 `composer self-update` 
 
 ***
+
+## Instalamos paquete de traducción al español
+
+1. `composer require laraveles/spanish`  
+2. `php artisan vendor:publish --tag=lang`  
