@@ -53,3 +53,7 @@ En ambos casos debera asegurar que se esta creando sobre la misma conexion
 
 1. `composer require laraveles/spanish`  
 2. `php artisan vendor:publish --tag=lang`  
+3. Modificamos del archivo .env las siguientes variables:  
+`APP_LOCALE=es`  
+`APP_FALLBACK_LOCALE=es`  
+`APP_FAKER_LOCALE=es_AR`  
