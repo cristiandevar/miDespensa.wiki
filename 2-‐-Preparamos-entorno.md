@@ -47,13 +47,4 @@ En ambos casos debera asegurar que se esta creando sobre la misma conexion
 5. Si ya se tiene una version anterior instalada, se puede actualizar a la version mas reciente disponible mediante:  
 `composer self-update` 
 
-***
-
-## Instalamos paquete de traducción al español
-
-1. `composer require laraveles/spanish`  
-2. `php artisan vendor:publish --tag=lang`  
-3. Modificamos del archivo .env las siguientes variables:  
-`APP_LOCALE=es`  
-`APP_FALLBACK_LOCALE=es`  
-`APP_FAKER_LOCALE=es_AR`  
+***  
