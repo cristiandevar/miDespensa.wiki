@@ -1,5 +1,5 @@
 ## Preparamos entorno
-> 1. [Actualizamos Sistema Linux](2---Preparamos-entorno#actualizamos-sistema-linux)
+> 1. [Actualizamos Sistema Linux](2-%E2%80%90-Preparamos-entorno#actualizamos-sistema-linux)
 > 1. [Instalamos de Apache](2---Preparamos-entorno#instalamos-de-apache)
 > 1. [Instalamos MySQL](2---Preparamos-entorno#instalamos-mysql)
 > 1. [Instalamos PHP](2---Preparamos-entorno#instalamos-php)
