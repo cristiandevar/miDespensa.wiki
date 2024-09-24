@@ -26,6 +26,17 @@ Y al archivo .gitignore agregare la linea
 
 ***
 
+## Instalamos paquete de traducción al español
+
+1. `composer require laraveles/spanish`  
+2. `php artisan vendor:publish --tag=lang`  
+3. Modificamos del archivo .env las siguientes variables:  
+`APP_LOCALE=es`  
+`APP_FALLBACK_LOCALE=es`  
+`APP_FAKER_LOCALE=es_AR`
+
+***
+
 ## Instalamos Tailwind  
 1. Instalar TailWind en Laravel:  
 `npm install -D tailwindcss postcss autoprefixer`  
