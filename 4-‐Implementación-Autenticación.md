@@ -12,7 +12,8 @@ Todo esto instalara Laravel Breeze e instalara las dependencias para controlar e
 Hasta ahora, nuestra aplicación estaba centralizada (one page) en el archivo app.blade.php el cual renderizaba según la lógica del archivo App.jsx que esta dentro de tailadmin. Pero al instalar Laravel Breeze, Inertia nos proporcionara una manera de simular una aplicación centralizada (one page). Pero ésto crea una estructura diferente por lo que adaptamos algunos archivos y dejamos de lado la carpeta tailadmin, para que se pueda usar solo como una fuente de componentes desde donde podemos extraer componentes ya definidos de ser necesario.  
 Adjuntaremos los archivos que se modificaron.
 
-[archivos_modificados.zip](https://github.com/user-attachments/files/17068677/archivos_modificados.zip)
+[archivos_modificados.zip](https://github.com/user-attachments/files/17183181/archivos_modificados.zip)
+
 
 
 ***
@@ -20,7 +21,7 @@ Adjuntaremos los archivos que se modificaron.
 ## Nuevos archivos
 Al instalar Laravel Breeze se crean componentes y reemplazamos algunos de ellos, dado que TailAdmin justamente será nuestra guía para definir nuestro frontend. Éstos también se adjuntaran. 
 
-[archivos_agregados.zip](https://github.com/user-attachments/files/17068680/archivos_agregados.zip)
+[archivos_agregados.zip](https://github.com/user-attachments/files/17183187/archivos_agregados.zip)
 
 ***
 ## A desarrollar
