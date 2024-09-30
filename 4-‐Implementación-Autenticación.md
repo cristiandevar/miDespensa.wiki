@@ -21,7 +21,7 @@ Adjuntaremos los archivos que se modificaron.
 ## Nuevos archivos
 Al instalar Laravel Breeze se crean componentes y reemplazamos algunos de ellos, dado que TailAdmin justamente será nuestra guía para definir nuestro frontend. Éstos también se adjuntaran. 
 
-[archivos_agregados.zip](https://github.com/user-attachments/files/17183187/archivos_agregados.zip)
+[archivos_agregados.zip](https://github.com/user-attachments/files/17183280/archivos_agregados.zip)
 
 ***
 ## A desarrollar
