@@ -15,3 +15,5 @@ El cliente necesita controlar la cantidad de productos que tiene en su despensa,
 * Interfaz sencilla
 * Responsividad
 
+## Tecnología
+En las paginas anteriores hemos preparado un entorno en el cual desarrollaremos una aplicación web cuyo backend será gestionado mediante PHP y su frontend será gestionado mediante React, dicha aplicación nos permitirá crear una interfaz sencilla y responsiva, nos permitirá también crear niveles de usuario, ABMs y graficas estadísticas de manera sencilla. Tambien elegimos estas tecnologias y creamos el entorno dado que poseo conocimientos sobre las mismas que deseo poner a prueba. 
