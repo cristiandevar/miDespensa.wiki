@@ -17,8 +17,11 @@ De las entidades enlistadas nombraremos sus atributos relevantes
   * Nombre
   * Precio actual
   * Cantidad
-  * Unidad de peso
+  * Unidad de medida
   * Categoría
+* Unidad de Medida
+  * Nombre
+  * Abreviatura
 * Categoría
   * Nombre
 * Compras
@@ -34,6 +37,15 @@ De las entidades enlistadas nombraremos sus atributos relevantes
   * Uso
   * Producto
   * Cantidad
+  * Tipo de Uso
+* Tipo de Uso
+  * Nombre
 
 Respecto a los usuarios, entiéndase que se contempla también lo necesario para poder aplicar niveles de usuarios (Usuario, Rol, Permiso)
+
+## DER
+![image](https://github.com/user-attachments/assets/99e450ff-7e74-4a90-8774-001599e6e3de)
+
+Este DER fue creado mediante PowerArchitect, el archivo será incluido en el repositorio tambien.
+
 
